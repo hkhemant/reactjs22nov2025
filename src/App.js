@@ -1,23 +1,27 @@
 import logo from './logo.svg';
 import './App.css';
+import { useState } from 'react';
 
 function App() {
+
+
+const [studentName, setStudentName] = useState("")
+
+
+let myFunction = () => {
+ console.log(studentName)
+}
+
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <form>
+        <label>Enter student name:<br />
+          <input type="text" value={ studentName } onChange={(e)=>{setStudentName(e.target.value)}} />
+        </label><br />
+         <input type="button" onClick={ myFunction } name="student name" value= "save student  " />
+      </form>
+     
     </div>
   );
 }
